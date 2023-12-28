@@ -56,7 +56,27 @@ Typically, this is a Wealth Manager, RIA, MFO or a SFO
 - Entities can also own all or part of Portfolios
 - The % ownership changes over time
 
-## Table name: ct_entities
+#### Table name: ```ct_entities```
+
+|Column |Data Type |Settings |References |Nullable |Sample Value |Description |
+|:----|:----|:----|:----|:----|:----|:----|
+|entity_uuid |uuid |PK | |N |2fe62ec0-4609-4608-96d8-0ee9426b79a8 | |
+|entity_code |text |Unique | |N |DAN-RB12 | |
+|entity_type |text | | |N |Limited Liability Company |This can be of following types: |
+| | | | | | |Limited Liability Company/Trust/Individual |
+|Display_name |text | | |N |Daniel Reuben |This is the name of the Entity |
+|Is_active |Boolean | | |Y |True |This can be True/False |
+|Reporting_currency |text | | |N |USD | |
+|tax_status |text | | |N |Non-taxable |Can be  Taxable or  Non-taxable |
+|sub_type |text | | |Y | | |
+|Deactivation_date |timestamp | | |Y | | |
+|Created_at |timestamp | | |N |2023-10-18 09:32:38.573 |This is the UTC time |
+|Updated_at |timestamp | | |N |2023-10-18 09:32:38.573 |This is the UTC time |
+|organization_uuid |uuid |FK |Ct_organizations.organization_uuid |N |773ee112-2a2c-4e9d-a4c2-44a294dafd3d |This is the unique identifier referenced in ct_organizations table |
+
+
+
+
 
   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
   **Column**           **Data      **Settings**   **References**                       **Nullable**   **Sample Value**                       **Description**
