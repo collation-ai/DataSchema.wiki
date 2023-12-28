@@ -4,7 +4,7 @@ A typical setup in Collation (in order of hierarchy) is as follows:
 This is needed in cases where the client is a firm that has acquired other wealth managers over time. This table is redundant for SFO/MFO use cases.
 
 |Column |Data Type |Settings |References |Nullable |Sample value |Description |
-|:----|:----|:----|:----|:----|:----|:----|
+|----|----|----|----|----|----|----|
 |homeoffice_uuid|uuid |PK | |N |06exxx256-e1f0-3456-b001-86abe27cecc8 |Unique identification for each record in the table |
 |home_office_code|text |Unique | |N |WealthAggregators| |
 |home_office_name|text | | |Y |Wealth Aggregators Inc.| |
