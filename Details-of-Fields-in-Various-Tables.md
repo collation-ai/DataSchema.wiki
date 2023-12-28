@@ -1,8 +1,20 @@
-> Collation \| Database Schema
-
 A typical setup in Collation (in order of hierarchy) is as follows:
 
-# Subscriber
+### Home Office
+This is needed in cases where the client is a firm that has acquired other wealth managers over time. This table is redundant for SFO/MFO use cases.
+
+|Column |Data Type |Settings |References |Nullable |Sample value |Description |
+|:----|:----|:----|:----|:----|:----|:----|
+|homeoffice_uuid|uuid |PK | |N |06exxx256-e1f0-3456-b001-86abe27cecc8 |Unique identification for each record in the table |
+|home_office_code|text |Unique | |N |WealthAggregators| |
+|home_office_name|text | | |Y |Wealth Aggregators Inc.| |
+|email |text | | |Y |billing@example.com | |
+|is_active |Boolean | | |Y |True |This can be True/False |
+|created_at |timestamp | | |N |2023-07-27 13:44:16.594 |This is the UTC time |
+|Updated_at |timestamp | | |N |2023-07-27 13:44:16.594 |This is the UTC time |
+
+
+### Subscriber
 
 -   It is the party that contracts with Collation and gets its own
     segregated database
