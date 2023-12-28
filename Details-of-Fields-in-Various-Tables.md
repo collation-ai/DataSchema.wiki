@@ -1,6 +1,6 @@
 A typical setup in Collation (in order of hierarchy) is as follows:
 
-### Home Office
+## Home Office
 This is needed in cases where the client is a firm that has acquired other wealth managers over time. This table is redundant for SFO/MFO use cases.    
 
 #### table name: ```ct_home_office```
@@ -15,7 +15,7 @@ This is needed in cases where the client is a firm that has acquired other wealt
 |Updated_at |timestamp | | |N |2023-07-27 13:44:16.594 |This is the UTC time |
 
 
-### Advisory Firms
+## Advisory Firms
 Typically, this is a Wealth Manager, RIA, MFO or a SFO    
 #### table name: ```ct_advisory_firms```
 |Column |Data Type |Settings |References |Nullable |Sample value |Description |
@@ -29,7 +29,7 @@ Typically, this is a Wealth Manager, RIA, MFO or a SFO
 |Updated_at |timestamp | | |N |2023-07-27 13:44:16.594 |This is the UTC time |
 
 
-### Households
+## Households
 - These are the clients of the advisory_firm or family office
 - Typically a client having multiple accounts (but a single decision making process). Example multiple families in case of a MFO
 - Somewhat redundant in the case of a Single Family Office
@@ -48,15 +48,13 @@ Typically, this is a Wealth Manager, RIA, MFO or a SFO
 | | | | | | | |
 
 
-# Entities
+## Entities
 
--   Each Organization has multiple entities
-
-    -   These can be persons, trusts, corporates etc.
-
--   Entities can own all or part of other Entities
-
--   Entities can also own all or part of Portfolios
+- Each Household can have multiple entities
+- Entities can be persons, trusts, corporates etc.
+- Entities can own all or part of other Entities
+- Entities can also own all or part of Portfolios
+- The % ownership changes over time
 
 ## Table name: ct_entities
 
