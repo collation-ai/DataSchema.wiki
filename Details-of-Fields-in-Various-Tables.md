@@ -1,11 +1,12 @@
 A typical setup in Collation (in order of hierarchy) is as follows:
 
 ### Home Office
-This is needed in cases where the client is a firm that has acquired other wealth managers over time. This table is redundant for SFO/MFO use cases.
+This is needed in cases where the client is a firm that has acquired other wealth managers over time. This table is redundant for SFO/MFO use cases.    
 
+#### table name: ```ct_home_office```
 |Column |Data Type |Settings |References |Nullable |Sample value |Description |
 |----|----|----|----|----|----|----|
-|homeoffice_uuid|uuid |PK | |N |06exxx256-e1f0-3456-b001-86abe27cecc8 |Unique identification for each record in the table |
+|home_office_uuid|uuid |PK | |N |06exxx256-e1f0-3456-b001-86abe27cecc8 |Unique identification for each record in the table |
 |home_office_code|text |Unique | |N |WealthAggregators| |
 |home_office_name|text | | |Y |Wealth Aggregators Inc.| |
 |email |text | | |Y |billing@example.com | |
@@ -14,88 +15,38 @@ This is needed in cases where the client is a firm that has acquired other wealt
 |Updated_at |timestamp | | |N |2023-07-27 13:44:16.594 |This is the UTC time |
 
 
-### Subscriber
-
--   It is the party that contracts with Collation and gets its own
-    segregated database
-
--   Typically, this is a Wealth Manager, MFO or a SFO
-
+### Advisory Firms
+Typically, this is a Wealth Manager, RIA, MFO or a SFO    
+#### table name: ```ct_advisory_firms```
 |Column |Data Type |Settings |References |Nullable |Sample value |Description |
 |:----|:----|:----|:----|:----|:----|:----|
-|Subscriber_uuid |uuid |PK | |N |06e35256-e1f0-4533-b001-86abe27cecc8 |Unique identification for each record in the table |
-|Subscriber_code |text |Unique | |N |Acme | |
-|Subscriber_name |text | | |Y |Acme Group | |
+|advisory_firm_uuid |uuid |PK | |N |06e35256-e1f0-4533-b001-86abe27cecc8 |Unique identification for each record in the table |
+|advisory_firm_code|text |Unique | |N |Acme | |
+|advisory_firm_name|text | | |Y |Acme Group | |
 |email |text | | |Y |billing@example.com | |
 |is_active |Boolean | | |Y |True |This can be True/False |
 |created_at |timestamp | | |N |2023-07-27 13:44:16.594 |This is the UTC time |
 |Updated_at |timestamp | | |N |2023-07-27 13:44:16.594 |This is the UTC time |
 
 
-## Table name: ct_subscribers
+### Households
+- These are the clients of the advisory_firm or family office
+- Typically a client having multiple accounts (but a single decision making process). Example multiple families in case of a MFO
+- Somewhat redundant in the case of a Single Family Office
 
-  -------------------------------------------------------------------------------------------------------------------------------------
-  **Column**        **Data      **Settings**   **References**   **Nullable**   **Sample value**                       **Description**
-                    Type**                                                                                            
-  ----------------- ----------- -------------- ---------------- -------------- -------------------------------------- -----------------
-  Subscriber_uuid   uuid        PK                              N              06e35256-e1f0-4533-b001-86abe27cecc8   Unique
-                                                                                                                      identification
-                                                                                                                      for each record
-                                                                                                                      in the table
+#### Table name: ```ct_households```
 
-  Subscriber_code   text        Unique                          N              Acme                                   
+|Column |Data Type |Settings |References |Nullable |Sample Value |Description |
+|:----|:----|:----|:----|:----|:----|:----|
+|organization_uuid |uuid |PK | |N |83bea7fe-44aa-4038-895c-2acda1df8135 | |
+|Organization_code |text |Unique | |Y |Acme-Howa | |
+|Organization_name |text | | |Y |Howard Family | |
+|Is_active |Boolean | | |Y |True |This can be True/False |
+|Created_at |timestamp | | |N |2023-07-27 13:56:40.957 |This is the UTC time |
+|Updated_at |timestamp | | |N |2023-07-27 13:56:40.957 |This is the UTC time |
+|Subscriber_uuid |uuid |FK |ct_subscribers.subscriber_uuid |N |06e35256-e1f0-4533-b001-86abe27cecc8 | |
+| | | | | | | |
 
-  Subscriber_name   text                                        Y              Acme Group                             
-
-  email             text                                        Y              billing@example.com                    
-
-  is_active         Boolean                                     Y              True                                   This can be
-                                                                                                                      True/False
-
-  created_at        timestamp                                   N              2023-07-27 13:44:16.594                This is the UTC
-                                                                                                                      time
-
-  Updated_at        timestamp                                   N              2023-07-27 13:44:16.594                This is the UTC
-                                                                                                                      time
-  -------------------------------------------------------------------------------------------------------------------------------------
-
-# 
-
-# Organizations
-
--   These are the clients of the subscriber
-
--   Example multiple families in case of a MFO, a single family in case
-    of a SFO
-
--   Their data sits inside the Subscriber database but separate from
-    other Organizations
-
-## 
-
-## Table name: ct_organizationso
-
-  -------------------------------------------------------------------------------------------------------------------------------------------------------
-  **Column**          **Data      **Settings**   **References**                   **Nullable**   **Sample Value**                       **Description**
-                      Type**                                                                                                            
-  ------------------- ----------- -------------- -------------------------------- -------------- -------------------------------------- -----------------
-  organization_uuid   uuid        PK                                              N              83bea7fe-44aa-4038-895c-2acda1df8135   
-
-  Organization_code   text        Unique                                          Y              Acme-Howa                              
-
-  Organization_name   text                                                        Y              Howard Family                          
-
-  Is_active           Boolean                                                     Y              True                                   This can be
-                                                                                                                                        True/False
-
-  Created_at          timestamp                                                   N              2023-07-27 13:56:40.957                This is the UTC
-                                                                                                                                        time
-
-  Updated_at          timestamp                                                   N              2023-07-27 13:56:40.957                This is the UTC
-                                                                                                                                        time
-
-  Subscriber_uuid     uuid        FK             ct_subscribers.subscriber_uuid   N              06e35256-e1f0-4533-b001-86abe27cecc8   
-  -------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # Entities
 
