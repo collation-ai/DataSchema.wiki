@@ -1,28 +1,25 @@
 # Gaining Familiarity
 
-### Business Central Online Architecture
+1. **Business Central Online Architecture**
+    - [link here](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/tenant-environment-topology)    
+2. **Pricing**
+    - [link here](https://dynamics.microsoft.com/en-us/business-central/pricing/) ...  
+    - Essentials is what is typically needed (Premium is when you also have manufacturing)    
+3. **Managing User Permissions**
+    - [link here](https://www.youtube.com/watch?v=tMXqcoBXwUk)    
+4. **Creating New Companies / Deleting old ones** 
+    - In Business Central search for Companies and then in that list add or delete companies. You can only do this if you are assigned the SUPER permission set. 
+    - An alternative way of creating companies is ```My Settings->3 dot ellipsis next to Company->3 dot Ellipsis on Top-> New```    
+5. **Setting up Number Series (for invoices etc.)** 
+    - in Business Central search for `No. series`    
+    - remember to check boxes that allow `Default No.s`, `Manual No.s` and `Allow Gaps in No.s`    
+6. **VAT issues in posting AP/AR**    
+    - Business Central expects each GL Account or Item on which a purchase or sales invoice is issued to have their own specific tax setup and VAT setup
+    - So you need to setup VAT at the account/item level as well as the customer / vendor level    
+    - After that yo need to do the Tax Setup (search for Tax Setup)
 
-https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/tenant-environment-topology
 
-### Managing User permissions
-https://www.youtube.com/watch?v=tMXqcoBXwUk
-
-### How to create new companies
-You must be assigned to the SUPER permission set    
-
-2 ways    
-(a) In Business Central search for Companies and then in that list add or delete companies    
-(b) Alternatively ```My Settings->3 dot ellipsis next to Company->3 dot Ellipsis on Top-> New```
-
-### How to delete companies
-(a) In Business Central search for Companies and then in that list add or delete companies    
-
-### Setting up Number series for invoices and orders
-- in BC search for `No. series`    
-- remember to allows `Default No.s`, `Manual No.s` and `Allow Gaps in No.s`
-
-### VAT issues in posting AP/AR
-- BC expect each GL account or item to have a specific tax setup and VAT setup (so go into that account and set it up to remove this error)
+**Remember to login as the Role of Accountant**
 
 
 ## Entering Transactions between companies
@@ -54,8 +51,4 @@ You can consolidate:
 
 
 
-### BC Pricing
-https://dynamics.microsoft.com/en-us/business-central/pricing/
-
-Essentials is what we need (Premium is when you also have manufacturing)
 
