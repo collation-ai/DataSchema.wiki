@@ -1,3 +1,5 @@
+# Gaining Familiarity
+
 ### Business Central Online Architecture
 
 https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/tenant-environment-topology
