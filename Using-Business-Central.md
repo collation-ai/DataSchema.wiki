@@ -37,4 +37,9 @@
     - [link here](https://learn.microsoft.com/en-us/dynamics365/business-central/finance-consolidated-company-reporting)
 - **Entering Transactions between companies**     
     - [link here](https://learn.microsoft.com/en-us/dynamics365/business-central/intercompany-manage)    
+- A new GL account for incoming transactions from group company is needed
+    - and you can then transfer it to the regular GL
+    - as any of the existing Chart of Accounts cannot be input from what we can make out     
+
+
 
